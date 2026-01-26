@@ -32,5 +32,21 @@ namespace Calculator.Core
         {
             return $"Calculator result: {Result}";
         }
+        public double Multiply(double a, double b)
+        {
+            Result = a * b;
+            return Result;
+        }
+
+        public double Divide(double a, double b)
+        {
+            if (Math.Abs(b) < double.Epsilon)
+            {
+                throw new DivideByZeroException("Ошибка: деление на ноль!");
+            }
+
+            Result = a / b;
+            return Result;
+        }
     }
 }
