@@ -6,46 +6,81 @@ namespace Calculator.Core
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("=== Тестирование Calculator ===");
+            Calculator calculator = new Calculator();
+            bool continueRunning = true;
 
-            Calculator calc = new Calculator();
+            Console.WriteLine("=== КОНСОЛЬНЫЙ КАЛЬКУЛЯТОР ===");
+            Console.WriteLine("Доступные операции: +, -, *, /, c (очистка), x (выход)");
 
-            // Тест сложения
-            double sum = calc.Add(10, 5);
-            Console.WriteLine($"10 + 5 = {sum}");
-            Console.WriteLine($"Текущий результат: {calc.Result}");
-
-            // Тест вычитания
-            double diff = calc.Subtract(20, 8);
-            Console.WriteLine($"20 - 8 = {diff}");
-            Console.WriteLine($"Текущий результат: {calc.Result}");
-
-            // Тест очистки
-            calc.Clear();
-            Console.WriteLine($"После Clear: {calc.Result}");
-
-            Console.WriteLine("\nТестирование завершено!");
-            // Тест умножения
-            calc.Clear();
-            double product = calc.Multiply(6, 7);
-            Console.WriteLine($"\n6 * 7 = {product}");
-            Console.WriteLine($"Текущий результат: {calc.Result}");
-
-            // Тест деления
-            calc.Clear();
-            double quotient = calc.Divide(15, 3);
-            Console.WriteLine($"15 / 3 = {quotient}");
-            Console.WriteLine($"Текущий результат: {calc.Result}");
-
-            // Тест деления на ноль (с обработкой исключения)
-            try
+            while (continueRunning)
             {
-                calc.Clear();
-                double error = calc.Divide(10, 0);
-            }
-            catch (DivideByZeroException ex)
-            {
-                Console.WriteLine($"\nПоймано исключение: {ex.Message}");
+                try
+                {
+                    Console.WriteLine($"\nТекущий результат: {calculator.Result}");
+                    Console.Write("Введите операцию (+, -, *, /, c, x): ");
+                    string operation = Console.ReadLine()?.ToLower();
+
+                    if (operation == "x")
+                    {
+                        continueRunning = false;
+                        Console.WriteLine("Выход из калькулятора.");
+                        continue;
+                    }
+
+                    if (operation == "c")
+                    {
+                        calculator.Clear();
+                        Console.WriteLine("Результат очищен.");
+                        continue;
+                    }
+
+                    if (operation != "+" && operation != "-" && operation != "*" && operation != "/")
+                    {
+                        Console.WriteLine("Неизвестная операция!");
+                        continue;
+                    }
+
+                    Console.Write("Введите первое число: ");
+                    if (!double.TryParse(Console.ReadLine(), out double num1))
+                    {
+                        Console.WriteLine("Ошибка ввода числа!");
+                        continue;
+                    }
+
+                    Console.Write("Введите второе число: ");
+                    if (!double.TryParse(Console.ReadLine(), out double num2))
+                    {
+                        Console.WriteLine("Ошибка ввода числа!");
+                        continue;
+                    }
+
+                    double result = 0;
+                    switch (operation)
+                    {
+                        case "+":
+                            result = calculator.Add(num1, num2);
+                            break;
+                        case "-":
+                            result = calculator.Subtract(num1, num2);
+                            break;
+                        case "*":
+                            result = calculator.Multiply(num1, num2);
+                            break;
+                        case "/":
+                            result = calculator.Divide(num1, num2);
+                            break;
+                    }
+
+                    Console.WriteLine($"Результат: {num1} {operation} {num2} = {result}");
+                }
+                catch (DivideByZeroException ex)
+                {
+                    Console.WriteLine($"Ошибка: {ex.Message}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Неожиданная ошибка: {ex.Message}");
+                }
             }
         }
     }
