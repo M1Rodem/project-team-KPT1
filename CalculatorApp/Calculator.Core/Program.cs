@@ -25,7 +25,6 @@ namespace Calculator.Core
             Console.WriteLine($"После Clear: {calc.Result}");
 
             Console.WriteLine("\nТестирование завершено!");
-
             // Тест умножения
             calc.Clear();
             double product = calc.Multiply(6, 7);
